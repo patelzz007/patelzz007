@@ -3,9 +3,9 @@
 </p>
 
 <p align="center">
-  <a href="https://YOUR-WEBSITE">Website</a>&nbsp;&nbsp;|&nbsp;&nbsp;
-  <a href="https://www.linkedin.com/in/YOUR-LINKEDIN">LinkedIn</a>&nbsp;&nbsp;|&nbsp;&nbsp;
-  <a href="mailto:YOU@EXAMPLE.COM">Contact</a>
+  <a href="https://bishenpatel.com/">Website</a>&nbsp;&nbsp;|&nbsp;&nbsp;
+  <a href="https://www.linkedin.com/in/bishen-patel/">LinkedIn</a>&nbsp;&nbsp;|&nbsp;&nbsp;
+  <a href="https://twitter.com/BishenP">X / Twitter</a>
 </p>
 
 ## Building front ends that scale with the business
