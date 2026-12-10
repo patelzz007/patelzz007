@@ -17,6 +17,19 @@
   </picture>
 </a>
 
+<a href="https://patelzz007.github.io/patelzz007/#activity">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/now-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/now-light.svg">
+    <img src="assets/now-dark.svg" alt="Now: my latest commits and activity over the last 30 days" width="100%">
+  </picture>
+</a>
+
+<p align="center">
+  <a href="https://patelzz007.github.io/patelzz007/"><b>✨ Explore the interactive portfolio →</b></a><br>
+  <sub>Every year of activity, hover any day, see what I shipped, 3D skyline and coding rhythm</sub>
+</p>
+
 ## Building front ends that scale with the business
 
 I'm a senior software engineer with 11+ years across web and mobile, focused on
@@ -107,7 +120,25 @@ architecture and code that a team can keep changing safely.
   </picture>
 </a>
 
-<p align="center"><sub>👆 <a href="https://patelzz007.github.io/patelzz007/">Open the interactive calendar</a> to hover over any day and see its contributions and commits.</sub></p>
+<p align="center"><sub>👆 <a href="https://patelzz007.github.io/patelzz007/">Open the interactive calendar</a> to switch years, hover over any day, and see the commits behind it.</sub></p>
+
+<a href="https://patelzz007.github.io/patelzz007/#skyline">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/skyline-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/skyline-light.svg">
+    <img src="assets/skyline-dark.svg" alt="3D contribution skyline: the last 365 days as an isometric city, one tower per day" width="100%">
+  </picture>
+</a>
+
+<br><br>
+
+<a href="https://patelzz007.github.io/patelzz007/#rhythm">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/rhythm-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/rhythm-light.svg">
+    <img src="assets/rhythm-dark.svg" alt="Coding rhythm: commits by weekday and by hour of day over the last 12 months" width="100%">
+  </picture>
+</a>
 
 <br><br>
 

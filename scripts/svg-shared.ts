@@ -141,6 +141,45 @@ export const BASE_MOTION = `
 
 export const delay = (ms: number): string => `style="animation-delay:${Math.round(ms)}ms"`;
 
+/** CSS for odometer(): digits roll up from 0 to their resting position. */
+export const ODOMETER_CSS = `
+  .roll { animation: roll 1.4s cubic-bezier(.15,.85,.25,1) both; }
+  @keyframes roll { from { transform: translateY(0); } }
+`;
+
+/**
+ * A number whose digits roll up like an odometer. Each digit is a clipped column of 0–9 whose
+ * resting transform shows the real digit, so with reduced motion it simply shows the value.
+ */
+export function odometer(
+  id: string,
+  x: number,
+  y: number,
+  value: string,
+  a: { readonly fill: string; readonly fontSize: number; readonly startMs: number },
+): string {
+  const digitW = a.fontSize * 0.6;
+  const narrowW = a.fontSize * 0.24;
+  const lineH = Math.round(a.fontSize * 1.25);
+  const chars = [...value];
+  const width = chars.reduce((w, ch) => w + (/\d/.test(ch) ? digitW : narrowW), 0);
+  const style = `fill="${a.fill}" font-size="${a.fontSize}" font-weight="700" style="font-variant-numeric:tabular-nums"`;
+  let cx = x;
+  const parts = chars.map((ch, i) => {
+    const at = cx;
+    const isDigit = /\d/.test(ch);
+    cx += isDigit ? digitW : narrowW;
+    if (!isDigit) return `<text x="${at.toFixed(1)}" y="${y}" ${style}>${escapeXml(ch)}</text>`;
+    const d = Number(ch);
+    const column = Array.from({ length: 10 }, (_, n) => `<text x="${at.toFixed(1)}" y="${y + n * lineH}" ${style}>${n}</text>`).join('');
+    const ms = a.startMs + (chars.length - i) * 60;
+    return `<g class="roll" style="transform:translateY(-${d * lineH}px);animation-delay:${ms}ms">${column}</g>`;
+  });
+  const top = y - a.fontSize * 0.95;
+  return `<clipPath id="${id}"><rect x="${x - 2}" y="${top.toFixed(1)}" width="${(width + 6).toFixed(1)}" height="${(a.fontSize * 1.22).toFixed(1)}"/></clipPath>` +
+    `<g clip-path="url(#${id})">${parts.join('')}</g>`;
+}
+
 /** Opening <svg>, accessible title, card background and default font group. Close with cardClose(). */
 export function cardOpen(width: number, height: number, title: string, t: Theme, extraCss = ''): string {
   return [

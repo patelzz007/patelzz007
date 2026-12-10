@@ -1,8 +1,8 @@
 // Pure SVG renderer for the "Engineering activity" card. No dependencies.
 
 import {
-  INNER, PAD, THEMES, WIDTH,
-  cardClose, cardHeader, cardOpen, delay, escapeXml, formatNumber, formatUtc, text,
+  INNER, ODOMETER_CSS, PAD, THEMES, WIDTH,
+  odometer, cardClose, cardHeader, cardOpen, delay, escapeXml, formatNumber, formatUtc, text,
 } from './svg-shared.ts';
 import type { ContributionLevel, Theme, ThemeName } from './svg-shared.ts';
 
@@ -60,8 +60,8 @@ function renderStats(data: ActivityData, t: Theme, top: number): string {
         ? ''
         : `<line x1="${PAD + col * colWidth}" y1="${y - 26}" x2="${PAD + col * colWidth}" y2="${y + 22}" stroke="${t.divider}"/>`;
       return divider +
+        odometer(`stat${i}`, x, y, shown, { fill: t.value, fontSize: 26, startMs: 150 + i * 90 }) +
         `<g class="fade" ${delay(100 + i * 70)}>` +
-        text(x, y, shown, { fill: t.value, 'font-size': 26, 'font-weight': 700 }) +
         text(x, y + 18, label, { fill: t.muted, 'font-size': 9.5, 'letter-spacing': 0.3 }) +
         `</g>`;
     })
@@ -133,7 +133,7 @@ export function renderActivitySvg(data: ActivityData, themeName: ThemeName): str
     `${formatNumber(data.contributionsLastYear)} in the last 365 days`;
 
   return [
-    cardOpen(WIDTH, height, title, t),
+    cardOpen(WIDTH, height, title, t, ODOMETER_CSS),
     cardHeader(t, 'Engineering activity', 'Public + private activity available through GitHub'),
     renderStats(data, t, statsTop),
     text(PAD, calendarLabelY, 'Contribution calendar / last 365 days (UTC)', { fill: t.muted, 'font-size': 11 }),
