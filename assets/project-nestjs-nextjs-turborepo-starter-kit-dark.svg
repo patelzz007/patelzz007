@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="220" viewBox="0 0 860 220" role="img" aria-labelledby="title">
+<title id="title">Featured project: nestjs-nextjs-turborepo-starter-kit. NestJS + Next.js + PostgreSQL starter kit — Turborepo monorepo, Fastify API, Prisma, Zod, TailwindCSS</title>
+<style>@media (prefers-reduced-motion: no-preference) {
+  .fade { animation: fade .6s ease-out both; }
+  .pop { transform-box: fill-box; transform-origin: center; animation: pop .45s ease-out both; }
+  .grow-x { transform-box: fill-box; transform-origin: 0 50%; animation: grow-x 1s cubic-bezier(.2,.8,.2,1) both; }
+  .grow-y { transform-box: fill-box; transform-origin: 50% 100%; animation: grow-y 1s cubic-bezier(.2,.8,.2,1) both; }
+  @keyframes fade { from { opacity: 0; transform: translateY(6px); } }
+  @keyframes pop { from { opacity: 0; transform: scale(.3); } }
+  @keyframes grow-x { from { transform: scaleX(0); } }
+  @keyframes grow-y { from { transform: scaleY(0); } }
+
+  .pulse { transform-box: fill-box; transform-origin: center; animation: pulse 2s ease-out infinite; }
+  .nudge { animation: nudge 1.8s ease-in-out infinite; }
+  @keyframes pulse { from { opacity: .7; transform: scale(1); } to { opacity: 0; transform: scale(3.2); } }
+  @keyframes nudge { 50% { transform: translateX(4px); } }
+}</style>
+<rect x="0.5" y="0.5" width="859" height="219" rx="8" fill="#161b22" stroke="#30363d"/>
+<g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+<rect x="28" y="26" width="28" height="3" rx="1.5" fill="#1fb5b0" class="grow-x"/>
+<text x="28" y="52" fill="#1fb5b0" font-size="10.5" font-weight="700" letter-spacing="1.5">FEATURED PROJECT</text>
+<g class="fade" style="animation-delay:80ms">
+<text x="28" y="84" fill="#f0f6fc" font-size="24" font-weight="700">nestjs-nextjs-turborepo-starter-kit</text>
+</g>
+<g class="fade" style="animation-delay:180ms">
+<text x="28" y="108" fill="#9ba7b4" font-size="14">NestJS + Next.js + PostgreSQL starter kit — Turborepo monorepo, Fastify API, Prisma, Zod, TailwindCSS</text>
+</g>
+<g class="pop" style="animation-delay:300ms"><rect x="28" y="136" width="65.1" height="24" rx="12" fill="#132a2e" stroke="#1d4a4d"/><text x="60.56" y="151.96" fill="#c8f1ee" font-size="11" text-anchor="middle" font-weight="500">fastify</text></g>
+<g class="pop" style="animation-delay:350ms"><rect x="99.12" y="136" width="59.0" height="24" rx="12" fill="#132a2e" stroke="#1d4a4d"/><text x="128.6" y="151.96" fill="#c8f1ee" font-size="11" text-anchor="middle" font-weight="500">nestjs</text></g>
+<g class="pop" style="animation-delay:400ms"><rect x="164.08" y="136" width="59.0" height="24" rx="12" fill="#132a2e" stroke="#1d4a4d"/><text x="193.56" y="151.96" fill="#c8f1ee" font-size="11" text-anchor="middle" font-weight="500">nextjs</text></g>
+<g class="pop" style="animation-delay:450ms"><rect x="229.04000000000002" y="136" width="83.6" height="24" rx="12" fill="#132a2e" stroke="#1d4a4d"/><text x="270.84000000000003" y="151.96" fill="#c8f1ee" font-size="11" text-anchor="middle" font-weight="500">postgresql</text></g>
+<g class="pop" style="animation-delay:500ms"><rect x="318.64000000000004" y="136" width="59.0" height="24" rx="12" fill="#132a2e" stroke="#1d4a4d"/><text x="348.12000000000006" y="151.96" fill="#c8f1ee" font-size="11" text-anchor="middle" font-weight="500">prisma</text></g>
+<g class="pop" style="animation-delay:550ms"><rect x="383.6" y="136" width="89.8" height="24" rx="12" fill="#132a2e" stroke="#1d4a4d"/><text x="428.48" y="151.96" fill="#c8f1ee" font-size="11" text-anchor="middle" font-weight="500">tailwindcss</text></g>
+<g class="pop" style="animation-delay:600ms"><rect x="479.36" y="136" width="77.4" height="24" rx="12" fill="#132a2e" stroke="#1d4a4d"/><text x="518.08" y="151.96" fill="#c8f1ee" font-size="11" text-anchor="middle" font-weight="500">turborepo</text></g>
+<g class="pop" style="animation-delay:650ms"><rect x="562.8" y="136" width="83.6" height="24" rx="12" fill="#132a2e" stroke="#1d4a4d"/><text x="604.5999999999999" y="151.96" fill="#c8f1ee" font-size="11" text-anchor="middle" font-weight="500">typescript</text></g>
+<g class="pop" style="animation-delay:700ms"><rect x="652.4" y="136" width="40.5" height="24" rx="12" fill="#132a2e" stroke="#1d4a4d"/><text x="672.64" y="151.96" fill="#c8f1ee" font-size="11" text-anchor="middle" font-weight="500">zod</text></g>
+<line x1="28" y1="170" x2="832" y2="170" stroke="#30363d"/>
+<circle cx="33" cy="190" r="5" fill="#3178c6"/>
+<text x="44" y="194" fill="#9ba7b4" font-size="12">TypeScript</text>
+<text x="129.2" y="194" fill="#9ba7b4" font-size="12">★ 1 star  ·  0 forks  ·  Updated 8 Dec 2026</text>
+<g class="nudge">
+<text x="832" y="194" fill="#1fb5b0" font-size="13" font-weight="600" text-anchor="end">View repository →</text>
+</g>
+</g>
+</svg>

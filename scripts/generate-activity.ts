@@ -6,7 +6,12 @@
 import { mkdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { renderActivitySvg } from './render-activity.ts';
-import type { ActivityData, CalendarDay, ContributionLevel, ThemeName, YearTotal } from './render-activity.ts';
+import type { ActivityData, CalendarDay, ContributionLevel, YearTotal } from './render-activity.ts';
+import { renderLanguagesSvg, renderProjectSvg, renderStackSvg, renderStatusSvg } from './render-profile.ts';
+import type { Language, LanguageShare, LanguagesData, RepoSummary } from './render-profile.ts';
+import { THEME_NAMES } from './svg-shared.ts';
+import type { ThemeName } from './svg-shared.ts';
+import { FEATURED_REPOS, OPEN_TO, RECENT_REPO_COUNT, STACK } from './profile-config.ts';
 
 const API = 'https://api.github.com/graphql';
 const token = process.env.GH_TOKEN ?? '';
@@ -49,6 +54,32 @@ function records(obj: Json, key: string): ReadonlyArray<Json> {
     return item;
   });
 }
+function bool(obj: Json, key: string): boolean {
+  const v = field(obj, key);
+  if (typeof v !== 'boolean') throw new Error(`Field "${key}" is not a boolean`);
+  return v;
+}
+/** A nullable string field; null becomes ''. */
+function optStr(obj: Json, key: string): string {
+  const v = field(obj, key);
+  if (v === null) return '';
+  if (typeof v !== 'string') throw new Error(`Field "${key}" is not a string`);
+  return v;
+}
+/** A nullable object field. */
+function optRec(obj: Json, key: string): Json | null {
+  const v = field(obj, key);
+  if (v === null) return null;
+  if (!isRecord(v)) throw new Error(`Field "${key}" is not an object`);
+  return v;
+}
+
+const FALLBACK_LANGUAGE_COLOR = '#8b949e';
+
+const toLanguage = (node: Json): Language => ({
+  name: str(node, 'name'),
+  color: optStr(node, 'color') || FALLBACK_LANGUAGE_COLOR,
+});
 
 const LEVELS: Readonly<Record<string, ContributionLevel>> = {
   NONE: 0,
@@ -148,12 +179,94 @@ async function collect(): Promise<ActivityData> {
   };
 }
 
+// ---------- repositories + languages ----------
+
+const REPOS_QUERY = `
+query ($login: String!, $cursor: String) {
+  user(login: $login) {
+    repositories(first: 100, after: $cursor, ownerAffiliations: OWNER, isFork: false) {
+      pageInfo { hasNextPage endCursor }
+      nodes {
+        name description url isPrivate pushedAt stargazerCount forkCount
+        primaryLanguage { name color }
+        repositoryTopics(first: 12) { nodes { topic { name } } }
+        languages(first: 20, orderBy: { field: SIZE, direction: DESC }) { edges { size node { name color } } }
+      }
+    }
+  }
+}`;
+
+interface RepoWithLanguages {
+  readonly summary: RepoSummary;
+  readonly languages: ReadonlyArray<LanguageShare>;
+}
+
+function toRepo(node: Json): RepoWithLanguages {
+  const primary = optRec(node, 'primaryLanguage');
+  return {
+    summary: {
+      name: str(node, 'name'),
+      description: optStr(node, 'description'),
+      url: str(node, 'url'),
+      isPrivate: bool(node, 'isPrivate'),
+      pushedAt: optStr(node, 'pushedAt') || new Date(0).toISOString(),
+      stars: num(node, 'stargazerCount'),
+      forks: num(node, 'forkCount'),
+      language: primary ? toLanguage(primary) : null,
+      topics: records(rec(node, 'repositoryTopics'), 'nodes').map((n) => str(rec(n, 'topic'), 'name')),
+    },
+    languages: records(rec(node, 'languages'), 'edges').map((edge) => ({
+      ...toLanguage(rec(edge, 'node')),
+      bytes: num(edge, 'size'),
+    })),
+  };
+}
+
+async function collectRepos(): Promise<ReadonlyArray<RepoWithLanguages>> {
+  const repos: RepoWithLanguages[] = [];
+  let cursor: string | null = null;
+  for (;;) {
+    const conn = rec(rec(await graphql(REPOS_QUERY, { login: user, cursor }), 'user'), 'repositories');
+    repos.push(...records(conn, 'nodes').map(toRepo));
+    const page = rec(conn, 'pageInfo');
+    if (!bool(page, 'hasNextPage')) return repos;
+    cursor = str(page, 'endCursor');
+  }
+}
+
+function summarizeLanguages(repos: ReadonlyArray<RepoWithLanguages>): LanguagesData {
+  const totals = new Map<string, LanguageShare>();
+  for (const { languages } of repos) {
+    for (const lang of languages) {
+      const prev = totals.get(lang.name);
+      totals.set(lang.name, { ...lang, bytes: (prev?.bytes ?? 0) + lang.bytes });
+    }
+  }
+  // Only public repos are named on the card; private ones count toward the language mix only.
+  const recent = repos
+    .map((r) => r.summary)
+    .filter((r) => !r.isPrivate && r.name.toLowerCase() !== user.toLowerCase())
+    .toSorted((a, b) => b.pushedAt.localeCompare(a.pushedAt))
+    .slice(0, RECENT_REPO_COUNT);
+  return {
+    languages: [...totals.values()].toSorted((a, b) => b.bytes - a.bytes),
+    repoCount: repos.length,
+    recent,
+    updatedAt: new Date(),
+  };
+}
+
+// ---------- output ----------
+
+async function writeThemed(dir: string, name: string, render: (theme: ThemeName) => string): Promise<void> {
+  await Promise.all(
+    THEME_NAMES.map((theme) => writeFile(join(dir, `${name}-${theme}.svg`), render(theme), 'utf8')),
+  );
+}
+
 export async function writeCards(data: ActivityData, dir: string): Promise<void> {
   await mkdir(dir, { recursive: true });
-  const themes: ReadonlyArray<ThemeName> = ['dark', 'light'];
-  await Promise.all(
-    themes.map((theme) => writeFile(join(dir, `activity-${theme}.svg`), renderActivitySvg(data, theme), 'utf8')),
-  );
+  await writeThemed(dir, 'activity', (theme) => renderActivitySvg(data, theme));
 }
 
 if (process.argv[1]?.endsWith('generate-activity.ts')) {
@@ -161,7 +274,16 @@ if (process.argv[1]?.endsWith('generate-activity.ts')) {
     console.error('Set GH_TOKEN and GH_USER.');
     process.exit(1);
   }
-  const data = await collect();
+  const [data, repos] = await Promise.all([collect(), collectRepos()]);
   await writeCards(data, outDir);
-  console.log(`Wrote activity cards for ${user}: ${data.lifetimeContributions} lifetime contributions.`);
+  await writeThemed(outDir, 'status', (theme) => renderStatusSvg(OPEN_TO, theme));
+  await writeThemed(outDir, 'stack', (theme) => renderStackSvg(STACK, theme));
+  await writeThemed(outDir, 'languages', (theme) => renderLanguagesSvg(summarizeLanguages(repos), theme));
+
+  for (const name of FEATURED_REPOS) {
+    const repo = repos.find((r) => r.summary.name === name);
+    if (!repo) throw new Error(`Featured repository "${name}" not found among ${user}'s repositories`);
+    await writeThemed(outDir, `project-${name}`, (theme) => renderProjectSvg(repo.summary, theme));
+  }
+  console.log(`Wrote cards for ${user}: ${data.lifetimeContributions} lifetime contributions, ${repos.length} repositories.`);
 }

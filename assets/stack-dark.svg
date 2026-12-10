@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="314" viewBox="0 0 860 314" role="img" aria-labelledby="title">
+<title id="title">Tech stack: Front end: Angular, NgRx, Signals, Nx, RxJS, Next.js, React, Tailwind CSS; Back end: NestJS, Node.js, Fastify, .NET, Prisma, Zod, REST APIs; Mobile: Ionic, Capacitor, Expo, React Native; Data: PostgreSQL, MySQL; Tooling: TypeScript, Turborepo, Docker, GitHub Actions, Git</title>
+<style>@media (prefers-reduced-motion: no-preference) {
+  .fade { animation: fade .6s ease-out both; }
+  .pop { transform-box: fill-box; transform-origin: center; animation: pop .45s ease-out both; }
+  .grow-x { transform-box: fill-box; transform-origin: 0 50%; animation: grow-x 1s cubic-bezier(.2,.8,.2,1) both; }
+  .grow-y { transform-box: fill-box; transform-origin: 50% 100%; animation: grow-y 1s cubic-bezier(.2,.8,.2,1) both; }
+  @keyframes fade { from { opacity: 0; transform: translateY(6px); } }
+  @keyframes pop { from { opacity: 0; transform: scale(.3); } }
+  @keyframes grow-x { from { transform: scaleX(0); } }
+  @keyframes grow-y { from { transform: scaleY(0); } }
+}</style>
+<rect x="0.5" y="0.5" width="859" height="313" rx="8" fill="#161b22" stroke="#30363d"/>
+<g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+<rect x="28" y="26" width="28" height="3" rx="1.5" fill="#1fb5b0" class="grow-x"/><text x="28" y="56" fill="#f0f6fc" font-size="22" font-weight="600">Tech stack</text><text x="28" y="74" fill="#9ba7b4" font-size="11">What I build with day to day</text>
+<g class="pop" style="animation-delay:150ms"><rect x="132" y="100" width="69.0" height="26" rx="13" fill="#132a2e" stroke="#1d4a4d"/><text x="166.52" y="117.32" fill="#c8f1ee" font-size="12" text-anchor="middle" font-weight="500">Angular</text></g>
+<g class="pop" style="animation-delay:185ms"><rect x="209.04000000000002" y="100" width="48.9" height="26" rx="13" fill="#132a2e" stroke="#1d4a4d"/><text x="233.48000000000002" y="117.32" fill="#c8f1ee" font-size="12" text-anchor="middle" font-weight="500">NgRx</text></g>
+<g class="pop" style="animation-delay:220ms"><rect x="265.92" y="100" width="69.0" height="26" rx="13" fill="#132a2e" stroke="#1d4a4d"/><text x="300.44" y="117.32" fill="#c8f1ee" font-size="12" text-anchor="middle" font-weight="500">Signals</text></g>
+<g class="pop" style="animation-delay:255ms"><rect x="342.96000000000004" y="100" width="35.4" height="26" rx="13" fill="#132a2e" stroke="#1d4a4d"/><text x="360.68000000000006" y="117.32" fill="#c8f1ee" font-size="12" text-anchor="middle" font-weight="500">Nx</text></g>
+<g class="pop" style="animation-delay:290ms"><rect x="386.40000000000003" y="100" width="48.9" height="26" rx="13" fill="#132a2e" stroke="#1d4a4d"/><text x="410.84000000000003" y="117.32" fill="#c8f1ee" font-size="12" text-anchor="middle" font-weight="500">RxJS</text></g>
+<g class="pop" style="animation-delay:325ms"><rect x="443.28000000000003" y="100" width="69.0" height="26" rx="13" fill="#132a2e" stroke="#1d4a4d"/><text x="477.8" y="117.32" fill="#c8f1ee" font-size="12" text-anchor="middle" font-weight="500">Next.js</text></g>
+<g class="pop" style="animation-delay:360ms"><rect x="520.32" y="100" width="55.6" height="26" rx="13" fill="#132a2e" stroke="#1d4a4d"/><text x="548.12" y="117.32" fill="#c8f1ee" font-size="12" text-anchor="middle" font-weight="500">React</text></g>
+<g class="pop" style="animation-delay:395ms"><rect x="583.9200000000001" y="100" width="102.6" height="26" rx="13" fill="#132a2e" stroke="#1d4a4d"/><text x="635.2400000000001" y="117.32" fill="#c8f1ee" font-size="12" text-anchor="middle" font-weight="500">Tailwind CSS</text></g>
+<g class="fade" style="animation-delay:100ms"><text x="28" y="117" fill="#9ba7b4" font-size="10.5" font-weight="600" letter-spacing="0.8">FRONT END</text></g>
+<line x1="28" y1="133" x2="832" y2="133" stroke="#30363d" stroke-dasharray="2 4"/>
+<g class="pop" style="animation-delay:430ms"><rect x="132" y="140" width="62.3" height="26" rx="13" fill="#132a2e" stroke="#1d4a4d"/><text x="163.16" y="157.32" fill="#c8f1ee" font-size="12" text-anchor="middle" font-weight="500">NestJS</text></g>
+<g class="pop" style="animation-delay:465ms"><rect x="202.32" y="140" width="69.0" height="26" rx="13" fill="#132a2e" stroke="#1d4a4d"/><text x="236.84" y="157.32" fill="#c8f1ee" font-size="12" text-anchor="middle" font-weight="500">Node.js</text></g>
+<g class="pop" style="animation-delay:500ms"><rect x="279.36" y="140" width="69.0" height="26" rx="13" fill="#132a2e" stroke="#1d4a4d"/><text x="313.88" y="157.32" fill="#c8f1ee" font-size="12" text-anchor="middle" font-weight="500">Fastify</text></g>
+<g class="pop" style="animation-delay:535ms"><rect x="356.40000000000003" y="140" width="48.9" height="26" rx="13" fill="#132a2e" stroke="#1d4a4d"/><text x="380.84000000000003" y="157.32" fill="#c8f1ee" font-size="12" text-anchor="middle" font-weight="500">.NET</text></g>
+<g class="pop" style="animation-delay:570ms"><rect x="413.28000000000003" y="140" width="62.3" height="26" rx="13" fill="#132a2e" stroke="#1d4a4d"/><text x="444.44000000000005" y="157.32" fill="#c8f1ee" font-size="12" text-anchor="middle" font-weight="500">Prisma</text></g>
+<g class="pop" style="animation-delay:605ms"><rect x="483.6" y="140" width="42.2" height="26" rx="13" fill="#132a2e" stroke="#1d4a4d"/><text x="504.68" y="157.32" fill="#c8f1ee" font-size="12" text-anchor="middle" font-weight="500">Zod</text></g>
+<g class="pop" style="animation-delay:640ms"><rect x="533.76" y="140" width="82.5" height="26" rx="13" fill="#132a2e" stroke="#1d4a4d"/><text x="575" y="157.32" fill="#c8f1ee" font-size="12" text-anchor="middle" font-weight="500">REST APIs</text></g>
+<g class="fade" style="animation-delay:180ms"><text x="28" y="157" fill="#9ba7b4" font-size="10.5" font-weight="600" letter-spacing="0.8">BACK END</text></g>
+<line x1="28" y1="173" x2="832" y2="173" stroke="#30363d" stroke-dasharray="2 4"/>
+<g class="pop" style="animation-delay:675ms"><rect x="132" y="180" width="55.6" height="26" rx="13" fill="#132a2e" stroke="#1d4a4d"/><text x="159.8" y="197.32" fill="#c8f1ee" font-size="12" text-anchor="middle" font-weight="500">Ionic</text></g>
+<g class="pop" style="animation-delay:710ms"><rect x="195.6" y="180" width="82.5" height="26" rx="13" fill="#132a2e" stroke="#1d4a4d"/><text x="236.84" y="197.32" fill="#c8f1ee" font-size="12" text-anchor="middle" font-weight="500">Capacitor</text></g>
+<g class="pop" style="animation-delay:745ms"><rect x="286.08" y="180" width="48.9" height="26" rx="13" fill="#132a2e" stroke="#1d4a4d"/><text x="310.52" y="197.32" fill="#c8f1ee" font-size="12" text-anchor="middle" font-weight="500">Expo</text></g>
+<g class="pop" style="animation-delay:780ms"><rect x="342.96" y="180" width="102.6" height="26" rx="13" fill="#132a2e" stroke="#1d4a4d"/><text x="394.28" y="197.32" fill="#c8f1ee" font-size="12" text-anchor="middle" font-weight="500">React Native</text></g>
+<g class="fade" style="animation-delay:260ms"><text x="28" y="197" fill="#9ba7b4" font-size="10.5" font-weight="600" letter-spacing="0.8">MOBILE</text></g>
+<line x1="28" y1="213" x2="832" y2="213" stroke="#30363d" stroke-dasharray="2 4"/>
+<g class="pop" style="animation-delay:815ms"><rect x="132" y="220" width="89.2" height="26" rx="13" fill="#132a2e" stroke="#1d4a4d"/><text x="176.6" y="237.32" fill="#c8f1ee" font-size="12" text-anchor="middle" font-weight="500">PostgreSQL</text></g>
+<g class="pop" style="animation-delay:850ms"><rect x="229.2" y="220" width="55.6" height="26" rx="13" fill="#132a2e" stroke="#1d4a4d"/><text x="257" y="237.32" fill="#c8f1ee" font-size="12" text-anchor="middle" font-weight="500">MySQL</text></g>
+<g class="fade" style="animation-delay:340ms"><text x="28" y="237" fill="#9ba7b4" font-size="10.5" font-weight="600" letter-spacing="0.8">DATA</text></g>
+<line x1="28" y1="253" x2="832" y2="253" stroke="#30363d" stroke-dasharray="2 4"/>
+<g class="pop" style="animation-delay:885ms"><rect x="132" y="260" width="89.2" height="26" rx="13" fill="#132a2e" stroke="#1d4a4d"/><text x="176.6" y="277.32" fill="#c8f1ee" font-size="12" text-anchor="middle" font-weight="500">TypeScript</text></g>
+<g class="pop" style="animation-delay:920ms"><rect x="229.2" y="260" width="82.5" height="26" rx="13" fill="#132a2e" stroke="#1d4a4d"/><text x="270.44" y="277.32" fill="#c8f1ee" font-size="12" text-anchor="middle" font-weight="500">Turborepo</text></g>
+<g class="pop" style="animation-delay:955ms"><rect x="319.68" y="260" width="62.3" height="26" rx="13" fill="#132a2e" stroke="#1d4a4d"/><text x="350.84000000000003" y="277.32" fill="#c8f1ee" font-size="12" text-anchor="middle" font-weight="500">Docker</text></g>
+<g class="pop" style="animation-delay:990ms"><rect x="390" y="260" width="116.1" height="26" rx="13" fill="#132a2e" stroke="#1d4a4d"/><text x="448.04" y="277.32" fill="#c8f1ee" font-size="12" text-anchor="middle" font-weight="500">GitHub Actions</text></g>
+<g class="pop" style="animation-delay:1025ms"><rect x="514.08" y="260" width="42.2" height="26" rx="13" fill="#132a2e" stroke="#1d4a4d"/><text x="535.1600000000001" y="277.32" fill="#c8f1ee" font-size="12" text-anchor="middle" font-weight="500">Git</text></g>
+<g class="fade" style="animation-delay:420ms"><text x="28" y="277" fill="#9ba7b4" font-size="10.5" font-weight="600" letter-spacing="0.8">TOOLING</text></g>
+</g>
+</svg>

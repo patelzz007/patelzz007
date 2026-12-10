@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="64" viewBox="0 0 860 64" role="img" aria-labelledby="title">
+<title id="title">Open to: Full-time roles, Freelance &amp; contract, Remote, Open-source collaboration</title>
+<style>@media (prefers-reduced-motion: no-preference) {
+  .fade { animation: fade .6s ease-out both; }
+  .pop { transform-box: fill-box; transform-origin: center; animation: pop .45s ease-out both; }
+  .grow-x { transform-box: fill-box; transform-origin: 0 50%; animation: grow-x 1s cubic-bezier(.2,.8,.2,1) both; }
+  .grow-y { transform-box: fill-box; transform-origin: 50% 100%; animation: grow-y 1s cubic-bezier(.2,.8,.2,1) both; }
+  @keyframes fade { from { opacity: 0; transform: translateY(6px); } }
+  @keyframes pop { from { opacity: 0; transform: scale(.3); } }
+  @keyframes grow-x { from { transform: scaleX(0); } }
+  @keyframes grow-y { from { transform: scaleY(0); } }
+
+  .pulse { transform-box: fill-box; transform-origin: center; animation: pulse 2s ease-out infinite; }
+  .nudge { animation: nudge 1.8s ease-in-out infinite; }
+  @keyframes pulse { from { opacity: .7; transform: scale(1); } to { opacity: 0; transform: scale(3.2); } }
+  @keyframes nudge { 50% { transform: translateX(4px); } }
+}</style>
+<rect x="0.5" y="0.5" width="859" height="63" rx="8" fill="#161b22" stroke="#30363d"/>
+<g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+<circle cx="34" cy="32" r="5" fill="#3fb950" class="pulse"/>
+<circle cx="34" cy="32" r="5" fill="#3fb950"/>
+<text x="50" y="37" fill="#f0f6fc" font-size="14" font-weight="700">Open to</text>
+<g class="fade" style="animation-delay:150ms">
+<text x="118.8" y="37" fill="#9ba7b4" font-size="13.5">Full-time roles  ·  Freelance &amp; contract  ·  Remote  ·  Open-source collaboration</text>
+</g>
+<g class="nudge">
+<text x="832" y="37" fill="#1fb5b0" font-size="13.5" font-weight="600" text-anchor="end">Get in touch →</text>
+</g>
+</g>
+</svg>
