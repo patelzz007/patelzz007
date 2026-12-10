@@ -9,6 +9,7 @@ import { renderActivitySvg } from './render-activity.ts';
 import type { ActivityData, CalendarDay, ContributionLevel, YearTotal } from './render-activity.ts';
 import { renderLanguagesSvg, renderProjectSvg, renderStackSvg, renderStatusSvg } from './render-profile.ts';
 import type { Language, LanguageShare, LanguagesData, RepoSummary } from './render-profile.ts';
+import { renderActivityPage } from './render-page.ts';
 import { THEME_NAMES } from './svg-shared.ts';
 import type { ThemeName } from './svg-shared.ts';
 import { FEATURED_REPOS, OPEN_TO, RECENT_REPO_COUNT, STACK } from './profile-config.ts';
@@ -17,6 +18,7 @@ const API = 'https://api.github.com/graphql';
 const token = process.env.GH_TOKEN ?? '';
 const user = process.env.GH_USER ?? '';
 const outDir = process.env.OUTPUT_DIR ?? 'assets';
+const pageDir = process.env.PAGE_DIR ?? 'docs';
 
 // ---------- runtime narrowing helpers (no `as`) ----------
 
@@ -141,17 +143,68 @@ function yearsQuery(years: ReadonlyArray<number>): string {
   return `query ($login: String!) { user(login: $login) { ${parts.join('\n')} } }`;
 }
 
+// Commit counts per day. The calendar only has contribution totals, so ask for commit
+// contributions one month at a time (≤31 days each keeps every repository's list in one page).
+function commitsQuery(windows: ReadonlyArray<readonly [string, string]>): string {
+  const parts = windows.map(
+    ([from, to], i) => `m${i}: contributionsCollection(from: "${from}T00:00:00Z", to: "${to}T23:59:59Z") {
+      commitContributionsByRepository(maxRepositories: 100) { contributions(first: 100) { nodes { occurredAt commitCount } } }
+    }`,
+  );
+  return `query ($login: String!) { user(login: $login) { ${parts.join('\n')} } }`;
+}
+
+function monthWindows(first: string, last: string): ReadonlyArray<readonly [string, string]> {
+  const windows: Array<readonly [string, string]> = [];
+  let cursor = new Date(`${first}T00:00:00Z`);
+  const end = new Date(`${last}T00:00:00Z`);
+  while (cursor <= end) {
+    const monthEnd = new Date(Date.UTC(cursor.getUTCFullYear(), cursor.getUTCMonth() + 1, 0));
+    const to = monthEnd < end ? monthEnd : end;
+    windows.push([cursor.toISOString().slice(0, 10), to.toISOString().slice(0, 10)]);
+    cursor = new Date(Date.UTC(cursor.getUTCFullYear(), cursor.getUTCMonth() + 1, 1));
+  }
+  return windows;
+}
+
+async function collectCommitsByDay(first: string, last: string): Promise<ReadonlyMap<string, number>> {
+  const windows = monthWindows(first, last);
+  const data = rec(await graphql(commitsQuery(windows), { login: user }), 'user');
+  const byDay = new Map<string, number>();
+  windows.forEach((_, i) => {
+    for (const repo of records(rec(data, `m${i}`), 'commitContributionsByRepository')) {
+      for (const node of records(rec(repo, 'contributions'), 'nodes')) {
+        const day = str(node, 'occurredAt').slice(0, 10);
+        byDay.set(day, (byDay.get(day) ?? 0) + num(node, 'commitCount'));
+      }
+    }
+  });
+  return byDay;
+}
+
 async function collect(): Promise<ActivityData> {
   const main = rec(await graphql(MAIN_QUERY, { login: user }), 'user');
   const cc = rec(main, 'contributionsCollection');
   const calendar = rec(cc, 'contributionCalendar');
 
-  const weeks: ReadonlyArray<ReadonlyArray<CalendarDay>> = records(calendar, 'weeks').map((week) =>
-    records(week, 'contributionDays').map((d) => ({
-      date: str(d, 'date'),
-      count: num(d, 'contributionCount'),
-      level: toLevel(str(d, 'contributionLevel')),
-    })),
+  const rawDays = records(calendar, 'weeks').map((week) => records(week, 'contributionDays'));
+  const allDates = rawDays.flat().map((d) => str(d, 'date'));
+  const commits = allDates.length > 0
+    ? await collectCommitsByDay(allDates[0], allDates[allDates.length - 1])
+    : new Map<string, number>();
+
+  const weeks: ReadonlyArray<ReadonlyArray<CalendarDay>> = rawDays.map((week) =>
+    week.map((d) => {
+      const date = str(d, 'date');
+      const count = num(d, 'contributionCount');
+      return {
+        date,
+        count,
+        // Never show more commits than GitHub counted contributions for the day.
+        commits: Math.min(count, commits.get(date) ?? 0),
+        level: toLevel(str(d, 'contributionLevel')),
+      };
+    }),
   );
 
   const yearNumbers = list(cc, 'contributionYears')
@@ -279,6 +332,14 @@ if (process.argv[1]?.endsWith('generate-activity.ts')) {
   await writeThemed(outDir, 'status', (theme) => renderStatusSvg(OPEN_TO, theme));
   await writeThemed(outDir, 'stack', (theme) => renderStackSvg(STACK, theme));
   await writeThemed(outDir, 'languages', (theme) => renderLanguagesSvg(summarizeLanguages(repos), theme));
+
+  await mkdir(pageDir, { recursive: true });
+  await writeFile(join(pageDir, '.nojekyll'), '', 'utf8');
+  await writeFile(
+    join(pageDir, 'index.html'),
+    renderActivityPage(data, { user, profileUrl: `https://github.com/${user}` }),
+    'utf8',
+  );
 
   for (const name of FEATURED_REPOS) {
     const repo = repos.find((r) => r.summary.name === name);

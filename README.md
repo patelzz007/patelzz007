@@ -99,11 +99,15 @@ architecture and code that a team can keep changing safely.
 
 ## Engineering activity
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/activity-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="assets/activity-light.svg">
-  <img src="assets/activity-dark.svg" alt="Engineering activity: contribution stats, last-365-days calendar and contributions per year" width="100%">
-</picture>
+<a href="https://patelzz007.github.io/patelzz007/">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/activity-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/activity-light.svg">
+    <img src="assets/activity-dark.svg" alt="Engineering activity: contribution stats, last-365-days calendar and contributions per year. Click to open the interactive version." width="100%">
+  </picture>
+</a>
+
+<p align="center"><sub>👆 <a href="https://patelzz007.github.io/patelzz007/">Open the interactive calendar</a> to hover over any day and see its contributions and commits.</sub></p>
 
 <br><br>
 

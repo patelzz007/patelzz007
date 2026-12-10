@@ -11,6 +11,8 @@ export type { ContributionLevel, ThemeName } from './svg-shared.ts';
 export interface CalendarDay {
   readonly date: string; // YYYY-MM-DD
   readonly count: number;
+  /** Commits that day in repositories the token can see (a subset of count). */
+  readonly commits: number;
   readonly level: ContributionLevel;
 }
 
@@ -81,7 +83,8 @@ function renderCalendar(data: ActivityData, t: Theme, top: number): string {
           const weekday = new Date(`${day.date}T00:00:00Z`).getUTCDay();
           const x = left + w * step;
           const y = top + weekday * step;
-          const label = `${day.date}: ${day.count} contribution${day.count === 1 ? '' : 's'}`;
+          const label = `${day.date}: ${day.count} contribution${day.count === 1 ? '' : 's'}, ` +
+            `${day.commits} commit${day.commits === 1 ? '' : 's'}`;
           // Sweep left to right, with a small per-row offset for a diagonal wave.
           return `<rect x="${x}" y="${y}" width="${cell}" height="${cell}" rx="2" fill="${t.levels[day.level]}" class="pop" ${delay(600 + w * 18 + weekday * 25)}><title>${escapeXml(label)}</title></rect>`;
         })
