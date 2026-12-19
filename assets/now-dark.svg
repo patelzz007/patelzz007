@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="860" height="78" viewBox="0 0 860 78" role="img" aria-labelledby="title">
-<title id="title">Now: 9 commits to nestjs-nextjs-turborepo-starter-kit · 10 days ago. 45 commits in 30 days  ·  mostly TypeScript  ·  1 day streak.</title>
+<title id="title">Now: 9 commits to nestjs-nextjs-turborepo-starter-kit · 11 days ago. 28 commits in 30 days  ·  mostly TypeScript  ·  1 day streak.</title>
 <style>@media (prefers-reduced-motion: no-preference) {
   .fade { animation: fade .6s ease-out both; }
   .pop { transform-box: fill-box; transform-origin: center; animation: pop .45s ease-out both; }
@@ -18,10 +18,10 @@
 <rect x="28" y="28" width="46" height="22" rx="11" fill="#132a2e" stroke="#1d4a4d"/>
 <text x="51" y="43" fill="#c8f1ee" font-size="10.5" font-weight="700" letter-spacing="1.2" text-anchor="middle">NOW</text>
 <g class="fade" style="animation-delay:100ms">
-<text x="90" y="34" fill="#f0f6fc" font-size="14" xml:space="preserve"><tspan font-weight="700">Latest: </tspan>9 commits to nestjs-nextjs-turborepo-starter-kit · 10 days ago<tspan class="blink" fill="#1fb5b0"> ▍</tspan></text>
+<text x="90" y="34" fill="#f0f6fc" font-size="14" xml:space="preserve"><tspan font-weight="700">Latest: </tspan>9 commits to nestjs-nextjs-turborepo-starter-kit · 11 days ago<tspan class="blink" fill="#1fb5b0"> ▍</tspan></text>
 </g>
 <g class="fade" style="animation-delay:300ms">
-<text x="90" y="56" fill="#1fb5b0" font-size="12.5" font-weight="600">45 commits in 30 days  ·  mostly TypeScript  ·  1 day streak</text>
+<text x="90" y="56" fill="#1fb5b0" font-size="12.5" font-weight="600">28 commits in 30 days  ·  mostly TypeScript  ·  1 day streak</text>
 </g>
 </g>
 </svg>
